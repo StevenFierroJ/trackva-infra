@@ -91,6 +91,25 @@ En Meta for Developers › TrackVa › Casos de uso › Conectar en WhatsApp ›
 
 El token lo pegó Steven. Meta marcó «Configurar webhooks» como completado.
 
+### 3.5 Registro integrado para la pantalla de la web (28-nov)
+
+Para que cada courier conecte su número desde Configuración › WhatsApp, en la misma app de Meta:
+
+1. **Proveedor de tecnología:** Casos de uso › Conectar en WhatsApp › Conviértete en proveedor de tecnología › «Independent Tech Provider». Steven aceptó las condiciones. Sin este paso, la variación del registro integrado no aparece.
+2. **Configuración del registro:** Inicio de sesión con Facebook para empresas › Configuraciones › Crear configuración:
+
+   | Paso | Valor |
+   |---|---|
+   | Nombre | TrackVa Registro WhatsApp |
+   | Variación | Registro insertado de WhatsApp (elegir productos la deja en v4) |
+   | Productos | Solo WhatsApp Cloud API |
+   | Caducidad del token | Nunca |
+   | Activos | Cuentas de WhatsApp |
+   | Permisos | `whatsapp_business_management`, `whatsapp_business_messaging` |
+
+   Id de la configuración: `1202768178773395`. No es secreto: va en `deploy/develop.env` de `trackva-api` como `WHATSAPP_SIGNUP_CONFIG_ID` y la web lo pasa a `FB.login`. Nada de la configuración se puede editar después.
+3. **Configuración del cliente de OAuth** (Inicio de sesión con Facebook para empresas › Configurar): navegador integrado e inicio con el SDK de JavaScript en Sí (OAuth del cliente y web, HTTPS y modo estricto ya lo estaban), y `https://app-dev.trackva.com.co/` en URI de redireccionamiento válidos y en dominios permitidos del SDK. Meta solo entrega el código del registro a un dominio HTTPS de esa lista: el de producción se agrega cuando exista.
+
 ## 4. Verificación
 
 ```bash
